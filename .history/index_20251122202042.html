@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<!-- cspell:ignore Saucha Nirmalya Swachh -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The ChitraHarsha: Saucha-Nirmalya Tech - India's First AI-Driven Sanitation Platform backed by MeghRaj Cloud."
+    />
+    <meta
+      name="keywords"
+      content="Smart Bathroom, AI, Blockchain, Made in India, Sanitation, Quantum Security, Gemini Live, Swachh Bharat, DPDP Act"
+    />
+    <meta name="author" content="ChitraHarshaVPK Ventures Pvt Ltd" />
+    <title>The ChitraHarsha: Saucha-Nirmalya Tech | Future of Sanitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Teko:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
+
+      :root {
+        --neon-cyan: #00f3ff;
+        --neon-purple: #bc13fe;
+        --neon-gold: #ffd700;
+        --glass-bg: rgba(8, 8, 16, 0.85);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --security-green: #00ff9d;
+        --alert-red: #ff2a2a;
+        --patent-blue: #4a90e2;
+      }
+
+      body {
+        font-family: "Rajdhani", sans-serif;
+        background-color: #020205;
+        color: #e0e0e0;
+        overflow-x: hidden;
+        line-height: 1.7;
+      }
+
+      .font-title {
+        font-family: "Orbitron", sans-serif;
+      }
+      .font-hindi {
+        font-family: "Teko", sans-serif;
+      }
+
+      /* Real World Glowing Effects */
+      .glow-text {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 15px var(--neon-cyan);
+      }
+
+      .glow-box {
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.15),
+          inset 0 0 10px rgba(0, 243, 255, 0.05);
+        border: 1px solid rgba(0, 243, 255, 0.3);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      /* Advanced Background */
+      .cyber-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 50% 50%,
+            rgba(0, 243, 255, 0.03) 0%,
+            transparent 60%
+          ),
+          linear-gradient(rgba(0, 243, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 243, 255, 0.02) 1px, transparent 1px);
+        background-size: 100% 100%, 50px 50px, 50px 50px;
+        z-index: -2;
+        transform: perspective(1000px) rotateX(60deg) translateY(-100px)
+          scale(1.5);
+        animation: gridMove 80s linear infinite;
+      }
+      @keyframes gridMove {
+        0% {
+          transform: perspective(1000px) rotateX(60deg) translateY(0) scale(1.5);
+        }
+        100% {
+          transform: perspective(1000px) rotateX(60deg) translateY(50px)
+            scale(1.5);
+        }
+      }
+
+      /* Glassmorphism */
+      .glass-panel {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: blur(25px);
+        backdrop-filter: blur(25px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Sidebar / Drawer */
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: -350px;
+        width: 350px;
+        height: 100%;
+        background: rgba(5, 5, 12, 0.98);
+        -webkit-backdrop-filter: blur(30px);
+        backdrop-filter: blur(30px);
+        border-left: 1px solid var(--neon-cyan);
+        z-index: 200;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+      }
+      .drawer.open {
+        right: 0;
+      }
+
+      /* Gemini Live Visualizer */
+      .live-orb-container {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .live-orb {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.9) 0%,
+          var(--neon-cyan) 30%,
+          transparent 70%
+        );
+        box-shadow: 0 0 50px var(--neon-cyan), inset 0 0 30px var(--neon-purple);
+        animation: orbPulse 3s infinite ease-in-out;
+        z-index: 2;
+      }
+      .orb-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid var(--neon-purple);
+        opacity: 0.5;
+        animation: spin 10s linear infinite;
+      }
+      .orb-ring:nth-child(2) {
+        width: 120%;
+        height: 120%;
+        border-color: var(--neon-gold);
+        animation-direction: reverse;
+        animation-duration: 15s;
+      }
+      @keyframes orbPulse {
+        0%,
+        100% {
+          transform: scale(0.95);
+          opacity: 0.8;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--neon-cyan);
+        border-radius: 3px;
+      }
+
+      /* Translation Widget */
+      #translator-widget {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 150;
+        width: 300px;
+        transform: translateY(120%);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      #translator-widget.active {
+        transform: translateY(0);
+      }
+
+      /* Toggle Switch for Payment */
+      .toggle-checkbox:checked {
+        right: 0;
+        border-color: var(--neon-cyan);
+      }
+      .toggle-checkbox:checked + .toggle-label {
+        background-color: var(--neon-cyan);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col selection:bg-[var(--neon-cyan)] selection:text-black"
+  >
+    <div class="cyber-grid"></div>
+    <div
+      class="fixed top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-[#050505]/90 to-[#050505] pointer-events-none -z-1"
+    ></div>
+
+    <!-- Notification Area -->
+    <div id="notification-area" class="fixed top-24 right-5 z-[300]"></div>
+
+    <!-- Live Status Ticker -->
+    <div
+      class="fixed top-0 left-0 w-full bg-black/90 border-b border-gray-800 h-9 flex items-center z-[60] overflow-hidden"
+    >
+      <div
+        class="whitespace-nowrap animate-[ticker_40s_linear_infinite] flex gap-8"
+      >
+        <span class="text-xs font-bold text-[var(--neon-cyan)]"
+          ><i class="fa-solid fa-server"></i> MEGHRAJ GOVT CLOUD: SECURE</span
+        >
+        <span class="text-xs font-bold text-[var(--security-green)]"
+          ><i class="fa-solid fa-shield-halved"></i> DPDP ACT 2023:
+          COMPLIANT</span
+        >
+        <span class="text-xs font-bold text-[var(--neon-gold)]"
+          ><i class="fa-solid fa-coins"></i> VPK PAY: ACTIVE</span
+        >
+        <span class="text-xs font-bold text-[var(--neon-purple)]"
+          ><i class="fa-solid fa-language"></i> NEURAL TRANSLATOR: READY</span
+        >
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      class="glass-panel sticky top-12 mx-4 rounded-2xl z-50 mt-14 border-t border-white/10 flex items-center justify-between px-6 h-20"
+    >
+      <div
+        class="flex items-center gap-3 cursor-pointer group"
+        onclick="router.navigate('home')"
+      >
+        <div
+          class="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg shadow-[0_0_15px_var(--neon-cyan)] group-hover:shadow-[0_0_25px_var(--neon-cyan)] transition-all"
+        >
+          <i class="fa-solid fa-om text-white text-lg"></i>
+        </div>
+        <div class="flex flex-col">
+          <span
+            class="font-title text-lg font-bold text-white leading-none glow-text"
+            >CHITRAHARSHA</span
+          >
+          <span class="text-[10px] text-gray-400 tracking-[0.2em] uppercase"
+            >Saucha-Nirmalya Tech</span
+          >
+        </div>
+      </div>
+
+      <div
+        class="hidden lg:flex items-center space-x-1 bg-white/5 px-2 py-1 rounded-full border border-white/5"
+      >
+        <button
+          onclick="router.navigate('home')"
+          class="px-4 py-2 rounded-full hover:bg-white/10 text-sm font-bold text-gray-300 hover:text-[var(--neon-cyan)] transition-all"
+          title="Navigate to Home page"
+        >
+          HOME
+        </button>
+        <button
+          onclick="router.navigate('ai-hub')"
+          class="px-4 py-2 rounded-full hover:bg-white/10 text-sm font-bold text-[var(--neon-cyan)] transition-all shadow-[0_0_10px_rgba(0,243,255,0.1)]"
+          title="Start Gemini Live AI session"
+        >
+          GEMINI LIVE
+        </button>
+        <button
+          onclick="translatorSystem.toggle()"
+          class="px-4 py-2 rounded-full hover:bg-white/10 text-sm font-bold text-[var(--neon-purple)] transition-all"
+          title="Open Neural Translator"
+        >
+          <i class="fa-solid fa-language"></i> TRANSLATE
+        </button>
+        <button
+          onclick="router.navigate('innovation')"
+          class="px-4 py-2 rounded-full hover:bg-white/10 text-sm font-bold text-[var(--patent-blue)] transition-all"
+          title="Navigate to Innovation Lab"
+        >
+          INNOVATION
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button
+          onclick="paymentSystem.openPlans()"
+          class="hidden md:block bg-gradient-to-r from-[var(--neon-gold)] to-orange-500 text-black px-6 py-2 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(255,215,0,0.6)] transition-all border border-white/10"
+        >
+          <i class="fa-solid fa-crown mr-1"></i> UPGRADE
+        </button>
+        <button
+          onclick="drawerSystem.toggle()"
+          class="text-[var(--neon-cyan)] text-2xl hover:text-white transition-colors p-2 focus:outline-none border border-[var(--neon-cyan)]/50 rounded-lg bg-black/50"
+          title="Open navigation menu"
+        >
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Side Drawer -->
+    <div id="sideDrawer" class="drawer p-8 flex flex-col justify-between">
+      <div>
+        <div
+          class="flex justify-between items-center mb-8 border-b border-white/10 pb-4"
+        >
+          <h3 class="font-title text-xl font-bold text-white glow-text">
+            MENU
+          </h3>
+          <button
+            onclick="drawerSystem.toggle()"
+            class="text-gray-400 hover:text-white"
+            title="Close menu"
+          >
+            <i class="fa-solid fa-xmark text-2xl"></i>
+          </button>
+        </div>
+        <div class="space-y-2">
+          <button
+            onclick="router.navigate('home'); drawerSystem.toggle()"
+            class="w-full text-left text-gray-300 hover:text-[var(--neon-cyan)] hover:bg-white/5 px-4 py-3 rounded-xl font-bold transition-all flex items-center gap-3"
+          >
+            <i class="fa-solid fa-house w-5"></i> Dashboard
+          </button>
+          <button
+            onclick="router.navigate('ai-hub'); drawerSystem.toggle()"
+            class="w-full text-left text-gray-300 hover:text-[var(--neon-cyan)] hover:bg-white/5 px-4 py-3 rounded-xl font-bold transition-all flex items-center gap-3"
+          >
+            <i class="fa-solid fa-microphone-lines w-5"></i> Gemini Live Session
+          </button>
+          <button
+            onclick="router.navigate('innovation'); drawerSystem.toggle()"
+            class="w-full text-left text-gray-300 hover:text-[var(--neon-cyan)] hover:bg-white/5 px-4 py-3 rounded-xl font-bold transition-all flex items-center gap-3"
+          >
+            <i class="fa-solid fa-lightbulb w-5"></i> Novelty Engine
+          </button>
+          <button
+            onclick="paymentSystem.openPlans(); drawerSystem.toggle()"
+            class="w-full text-left text-[var(--neon-gold)] hover:bg-white/5 px-4 py-3 rounded-xl font-bold transition-all flex items-center gap-3"
+          >
+            <i class="fa-solid fa-crown w-5"></i> Upgrade Plan
+          </button>
+          <div class="border-t border-white/10 my-2"></div>
+          <button
+            onclick="router.navigate('legal'); drawerSystem.toggle()"
+            class="w-full text-left text-gray-400 hover:text-white px-4 py-2 text-sm transition-all"
+          >
+            About & Legal
+          </button>
+        </div>
+      </div>
+      <div class="text-center text-[10px] text-gray-600">
+        <p>Auto-Update On <span class="text-green-500">●</span></p>
+        <p>VPK Ventures v3.1.0</p>
+      </div>
+    </div>
+
+    <!-- Floating Translator Widget -->
+    <div
+      id="translator-widget"
+      class="glass-panel rounded-2xl p-4 border border-[var(--neon-purple)] shadow-2xl"
+    >
+      <div
+        class="flex justify-between items-center mb-3 border-b border-white/10 pb-2"
+      >
+        <h4
+          class="text-xs font-bold text-[var(--neon-purple)] flex items-center"
+        >
+          <i class="fa-solid fa-language mr-2"></i> NEURAL TRANSLATOR
+        </h4>
+        <button
+          onclick="translatorSystem.toggle()"
+          class="text-gray-400 hover:text-white text-xs"
+          title="Close translator"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div class="flex gap-2">
+          <select
+            id="lang-source"
+            class="bg-black/50 border border-gray-700 rounded text-[10px] text-white p-1 flex-1"
+            title="Select source language"
+          >
+            <option value="en">English (Auto)</option>
+            <option value="hi">Hindi (हिंदी)</option>
+            <option value="sa">Sanskrit (संस्कृत)</option>
+          </select>
+          <i
+            class="fa-solid fa-arrow-right text-gray-500 text-xs self-center"
+          ></i>
+          <select
+            id="lang-target"
+            class="bg-black/50 border border-gray-700 rounded text-[10px] text-white p-1 flex-1"
+            title="Select target language"
+          >
+            <option value="hi">Hindi (हिंदी)</option>
+            <option value="sa">Sanskrit (संस्कृत)</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+          </select>
+        </div>
+        <div
+          class="bg-black/40 rounded p-2 h-24 overflow-y-auto text-[10px] text-gray-300 font-mono"
+          id="transcript-log"
+        >
+          <span class="text-[var(--neon-cyan)]">> System:</span> Listening for
+          audio input...<br />
+          <span class="text-[var(--neon-cyan)]">> System:</span> Live Transcript
+          Active.
+        </div>
+        <button
+          onclick="translatorSystem.simulateTranslate()"
+          class="w-full bg-[var(--neon-purple)] hover:bg-purple-600 text-white text-xs font-bold py-1.5 rounded transition-all"
+        >
+          <i class="fa-solid fa-microphone mr-1"></i> ACTIVATE VOICE
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main
+      id="app-content"
+      class="flex-grow container mx-auto px-4 py-8 relative z-10 max-w-7xl"
+    >
+      <!-- HOME SECTION -->
+      <section id="home" class="active-section">
+        <div
+          class="flex flex-col lg:flex-row items-center justify-between gap-12 py-10"
+        >
+          <div class="lg:w-1/2 space-y-8">
+            <div
+              class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[var(--neon-cyan)] bg-[var(--neon-cyan)]/10 text-[var(--neon-cyan)] text-xs font-bold tracking-widest uppercase glow-box"
+            >
+              <span
+                class="w-2 h-2 bg-[var(--neon-cyan)] rounded-full animate-pulse"
+              ></span>
+              Indian Govt Cloud Compliant
+            </div>
+            <h1
+              class="font-title text-5xl lg:text-7xl font-black leading-[1] tracking-tight"
+            >
+              REAL WORLD <br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--neon-cyan)] via-blue-500 to-[var(--neon-purple)] glow-text"
+                >SANITATION AI</span
+              >
+            </h1>
+            <p
+              class="text-gray-300 text-lg leading-relaxed max-w-xl border-l-4 border-[var(--neon-gold)] pl-6"
+            >
+              Experience the fusion of <b>Ancient Saucha</b> and
+              <b>MeghRaj Cloud Computing</b>. Featuring holographic Gemini AI
+              assistance, real-time translation, and fully compliant user data
+              protection.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+              <button
+                onclick="router.navigate('ai-hub')"
+                class="px-8 py-4 bg-white text-black font-bold font-title skew-x-[-10deg] hover:bg-[var(--neon-cyan)] hover:shadow-[0_0_20px_var(--neon-cyan)] transition-all"
+              >
+                <span class="block skew-x-[10deg]"
+                  >START SESSION
+                  <i class="fa-solid fa-microphone-lines ml-2"></i
+                ></span>
+              </button>
+              <button
+                onclick="paymentSystem.openPlans()"
+                class="px-8 py-4 border border-[var(--neon-gold)] text-[var(--neon-gold)] font-bold font-title skew-x-[-10deg] hover:bg-[var(--neon-gold)]/10 transition-all"
+              >
+                <span class="block skew-x-[10deg]">VIEW PLANS</span>
+              </button>
+            </div>
+          </div>
+          <div class="lg:w-1/2 relative h-[550px] w-full">
+            <div
+              class="absolute inset-0 bg-[var(--neon-cyan)]/10 rounded-full blur-3xl animate-pulse"
+            ></div>
+            <div
+              class="glass-panel w-full h-full rounded-2xl relative overflow-hidden border border-gray-800 shadow-2xl flex items-center justify-center"
+            >
+              <div
+                class="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur px-3 py-1 rounded text-[10px] text-[var(--neon-cyan)] border border-[var(--neon-cyan)]"
+              >
+                <i class="fa-solid fa-cube mr-2"></i> LIVE PROTOTYPE VIEW
+              </div>
+              <div id="bathroom-3d" class="w-full h-full"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI HUB -->
+      <section id="ai-hub" class="hidden-section">
+        <div
+          class="flex flex-col items-center justify-center min-h-[80vh] relative"
+        >
+          <div
+            id="liveSession"
+            class="glass-panel p-12 rounded-[40px] text-center max-w-4xl w-full relative overflow-hidden border border-[var(--neon-purple)] shadow-[0_0_50px_rgba(188,19,254,0.15)]"
+          >
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="live-orb-container mb-8">
+                <div class="orb-ring"></div>
+                <div class="orb-ring"></div>
+                <div class="live-orb"></div>
+              </div>
+              <h2 class="text-4xl font-title font-bold mb-2 glow-text">
+                GEMINI <span class="text-[var(--neon-cyan)]">LIVE</span>
+              </h2>
+              <p
+                class="text-[var(--neon-cyan)] text-sm tracking-[0.3em] mb-8 uppercase animate-pulse"
+              >
+                ● Listening • Govt Cloud Secured
+              </p>
+              <div
+                id="aiResponse"
+                class="min-h-[80px] text-xl text-white font-light mb-8 max-w-2xl leading-relaxed"
+              >
+                "Namaste. I am your ChitraHarsha Intelligent Assistant. Use the
+                translator widget for multilingual support."
+              </div>
+              <div class="w-full max-w-2xl relative group">
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-[var(--neon-cyan)] to-[var(--neon-purple)] rounded-full opacity-30 blur-md group-hover:opacity-50 transition-opacity"
+                ></div>
+                <div
+                  class="relative flex bg-black/80 rounded-full p-2 border border-white/10"
+                >
+                  <input
+                    type="text"
+                    id="aiInput"
+                    placeholder="Ask anything..."
+                    class="flex-1 bg-transparent px-6 text-white outline-none placeholder-gray-500 text-lg"
+                  />
+                  <button
+                    onclick="aiSystem.ask()"
+                    class="bg-white text-black w-12 h-12 rounded-full hover:bg-[var(--neon-cyan)] transition-all flex items-center justify-center text-xl"
+                    title="Send message to AI"
+                  >
+                    <i class="fa-solid fa-arrow-up"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INNOVATION & LEGAL SECTIONS (Placeholder to keep file consistent) -->
+      <section id="innovation" class="hidden-section">
+        <div class="text-center mb-10">
+          <h2 class="font-title text-4xl font-bold">
+            INNOVATION <span class="text-[var(--patent-blue)]">LAB</span>
+          </h2>
+        </div>
+        <div
+          class="glass-panel p-8 rounded-3xl max-w-3xl mx-auto border border-[var(--patent-blue)]/30"
+        >
+          <p class="text-center text-gray-400">
+            Check Patent Probability instantly.
+          </p>
+        </div>
+      </section>
+
+      <section id="legal" class="hidden-section">
+        <div class="glass-panel p-10 rounded-3xl max-w-4xl mx-auto">
+          <h2 class="text-3xl font-title font-bold mb-4">Legal & Privacy</h2>
+          <div class="space-y-4 text-gray-300">
+            <p>
+              <strong>Privacy Policy:</strong> Data stored on MeghRaj Cloud.
+              Compliant with DPDP Act 2023.
+            </p>
+            <p>
+              <strong>Terms:</strong> Commercial use requires a valid license
+              key. Auto-updates mandatory for security.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Payment Modal (Dual Gateway) -->
+    <div
+      id="paymentModal"
+      class="hidden fixed inset-0 bg-black/90 z-[250] flex items-center justify-center p-4 backdrop-blur-sm"
+    >
+      <div
+        class="glass-panel p-0 rounded-3xl max-w-4xl w-full relative overflow-hidden flex flex-col md:flex-row h-[500px]"
+      >
+        <button
+          onclick="paymentSystem.close()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-white z-50"
+          title="Close payment modal"
+        >
+          <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+
+        <!-- Left: VPK Pay (UPI) -->
+        <div
+          class="md:w-1/2 p-8 bg-gradient-to-br from-blue-900/40 to-black border-r border-white/10 flex flex-col items-center justify-center text-center relative group hover:bg-blue-900/20 transition-all"
+        >
+          <div
+            class="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity"
+          ></div>
+          <i
+            class="fa-solid fa-indian-rupee-sign text-5xl text-[var(--neon-cyan)] mb-4"
+          ></i>
+          <h3 class="text-2xl font-bold font-title mb-2">
+            THE CHITRAHARSHA
+            <span class="text-[var(--neon-cyan)]">VPK PAY</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-6">
+            Instant UPI Transaction via Govt Secure Gateway.
+          </p>
+          <div class="bg-white p-2 rounded-lg mb-4">
+            <div id="qrcode-upi"></div>
+            <!-- Placeholder for QR -->
+            <i class="fa-solid fa-qrcode text-6xl text-black"></i>
+          </div>
+          <button
+            onclick="paymentSystem.process('UPI')"
+            class="bg-[var(--neon-cyan)] text-black font-bold px-8 py-3 rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_var(--neon-cyan)]"
+          >
+            PAY ₹499 via UPI
+          </button>
+          <p class="text-[10px] text-gray-500 mt-4">
+            <i class="fa-solid fa-lock"></i> Secured by NPCI
+          </p>
+        </div>
+
+        <!-- Right: Crypto (CHC) -->
+        <div
+          class="md:w-1/2 p-8 bg-gradient-to-bl from-purple-900/40 to-black flex flex-col items-center justify-center text-center relative group hover:bg-purple-900/20 transition-all"
+        >
+          <div
+            class="absolute inset-0 bg-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity"
+          ></div>
+          <i
+            class="fa-brands fa-bitcoin text-5xl text-[var(--neon-gold)] mb-4"
+          ></i>
+          <h3 class="text-2xl font-bold font-title mb-2">
+            CRYPTO <span class="text-[var(--neon-gold)]">QUANTUM VAULT</span>
+          </h3>
+          <p class="text-sm text-gray-400 mb-6">
+            Pay using CHC Coin, BTC, or ETH. Zero gas fees.
+          </p>
+          <div
+            class="w-full max-w-xs bg-black/60 rounded-xl p-3 border border-gray-700 mb-6 font-mono text-xs text-gray-300 break-all"
+          >
+            0x71C...9A2f
+            <i
+              class="fa-regular fa-copy ml-2 cursor-pointer hover:text-white"
+            ></i>
+          </div>
+          <button
+            onclick="paymentSystem.process('CRYPTO')"
+            class="bg-[var(--neon-gold)] text-black font-bold px-8 py-3 rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_var(--neon-gold)]"
+          >
+            CONNECT WALLET
+          </button>
+          <p class="text-[10px] text-gray-500 mt-4">
+            <i class="fa-solid fa-link"></i> Blockchain Verified
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="border-t border-white/10 mt-12 py-8 bg-black/90 text-center text-xs text-gray-500"
+    >
+      <p>© 2025 The ChitraHarshaVPK Ventures Pvt Ltd. All Rights Reserved.</p>
+      <p class="mt-2">
+        Hosted on <strong>MeghRaj (GI Cloud)</strong>. Compliant with
+        Information Technology Act, 2000 & DPDP Act 2023.
+      </p>
+    </footer>
+
+    <script>
+      const apiKey = ""; // Provided by env
+
+      // --- Drawer System ---
+      const drawerSystem = {
+        toggle: () =>
+          document.getElementById("sideDrawer").classList.toggle("open"),
+      };
+
+      // --- Router ---
+      const router = {
+        navigate: (pageId) => {
+          document.querySelectorAll("main > section").forEach((el) => {
+            el.classList.add("hidden-section");
+            el.classList.remove("active-section");
+          });
+          document.getElementById(pageId).classList.remove("hidden-section");
+          document.getElementById(pageId).classList.add("active-section");
+          window.scrollTo(0, 0);
+          if (pageId === "home") setTimeout(threeJsInit, 100);
+        },
+      };
+
+      // --- Notification ---
+      function showNotification(msg, type = "info") {
+        const area = document.getElementById("notification-area");
+        const div = document.createElement("div");
+        div.className = `bg-black/90 border-l-4 ${
+          type === "error" ? "border-red-500" : "border-[var(--neon-cyan)]"
+        } p-4 rounded shadow-lg mb-2 text-white text-sm animate-[fadeIn_0.3s_ease-out] glow-box backdrop-blur-md`;
+        div.innerHTML = `<strong class="block uppercase text-xs mb-1 text-[var(--neon-cyan)]">${type}</strong> ${msg}`;
+        area.appendChild(div);
+        setTimeout(() => div.remove(), 4000);
+      }
+
+      // --- Translator System (New Feature) ---
+      const translatorSystem = {
+        toggle: () =>
+          document
+            .getElementById("translator-widget")
+            .classList.toggle("active"),
+        simulateTranslate: () => {
+          const log = document.getElementById("transcript-log");
+          const target = document.getElementById("lang-target").value;
+          const phrases = {
+            hi: "नमस्ते। ऑडियो रिकॉर्डिंग शुरू हो गई है...",
+            sa: "नमस्ते। श्रव्य-अभिलेखम् आरब्धम्...",
+            en: "Hello. Audio recording started...",
+            fr: "Bonjour. L'enregistrement audio a commencé...",
+          };
+
+          log.innerHTML += `<br><span class="text-[var(--neon-purple)]">> User:</span> (Voice Input Detected)`;
+          setTimeout(() => {
+            log.innerHTML += `<br><span class="text-white">> AI (${target}):</span> ${
+              phrases[target] || phrases["en"]
+            }`;
+            log.scrollTop = log.scrollHeight;
+          }, 1000);
+        },
+      };
+
+      // --- Payment System (Dual Gateway) ---
+      const paymentSystem = {
+        openPlans: () =>
+          document.getElementById("paymentModal").classList.remove("hidden"),
+        close: () =>
+          document.getElementById("paymentModal").classList.add("hidden"),
+        process: (method) => {
+          const btn = event.target;
+          const original = btn.innerHTML;
+          btn.innerHTML =
+            '<i class="fa-solid fa-circle-notch fa-spin"></i> PROCESSING...';
+          setTimeout(() => {
+            btn.innerHTML = original;
+            paymentSystem.close();
+            showNotification(
+              `Payment via ${method} Successful! Receipt sent to DigiLocker.`
+            );
+          }, 2000);
+        },
+      };
+
+      // --- Gemini Service ---
+      const geminiService = {
+        call: async (prompt, sysPrompt = "") => {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: sysPrompt }] },
+          };
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            return data.candidates[0].content.parts[0].text;
+          } catch (e) {
+            return null;
+          }
+        },
+      };
+
+      // --- AI System ---
+      const aiSystem = {
+        ask: async () => {
+          const input = document.getElementById("aiInput");
+          const display = document.getElementById("aiResponse");
+          if (!input.value) return;
+          display.innerHTML =
+            '<span class="animate-pulse text-[var(--neon-cyan)]">Translating & Processing...</span>';
+          const reply = await geminiService.call(
+            input.value,
+            "You are ChitraHarsha AI. Keep answers short."
+          );
+          if (reply) {
+            display.innerText = `"${reply}"`;
+            input.value = "";
+          }
+        },
+      };
+
+      // --- Legal System ---
+      const legalSystem = {
+        show: (type) => {
+          ["about", "privacy", "terms", "faqs"].forEach((id) =>
+            document.getElementById(`content-${id}`).classList.add("hidden")
+          );
+          document.getElementById(`content-${type}`).classList.remove("hidden");
+        },
+      };
+
+      // --- 3D Init ---
+      function threeJsInit() {
+        const container = document.getElementById("bathroom-3d");
+        if (container.children.length > 0) return;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          75,
+          container.clientWidth / container.clientHeight,
+          0.1,
+          1000
+        );
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+        });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.appendChild(renderer.domElement);
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+        const material = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.1,
+          metalness: 0.6,
+          wireframe: true,
+        });
+        const obj = new THREE.Mesh(geometry, material);
+        scene.add(obj);
+        scene.add(new THREE.PointLight(0x00f3ff, 1, 100));
+        camera.position.z = 35;
+        function animate() {
+          requestAnimationFrame(animate);
+          obj.rotation.x += 0.005;
+          obj.rotation.y += 0.01;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+      setTimeout(threeJsInit, 500);
+    </script>
+  </body>
+</html>
